@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Obsession Blog</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+   <script src="https://reactjs.org/link/react-devtools"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-teal-400 p-6 font-sans">
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+    //header
+    function Header() {
+      return (
+        <header className="bg-black p-6 text-center rounded-lg mb-6">
+          <h1 className="text-3xl text-sky-400 mb-2">Obsession Blog</h1>
+          <p className="text-black-400">Obsession of mind.</p>
+        </header>
+      );
+    }
+
+    function BlogImage() {
+      return (
+        <section className="mb-6">
+          <img src="Ham.jpg" alt="Book" className="w-half max-h-[720px] object-cover rounded-lg" />
+        </section>
+      );
+    }
+
+    function AuthorSection() {
+      return (
+        <section className="bg-gray-100 text-black p-4 rounded mb-9">
+          <p><strong>Author:</strong> Hamere Mesfin</p>
+          <p><strong>Date:</strong> June 20, 2025</p>
+        </section>
+      );
+    }
+
+    function Content() {
+      return (
+        <section className="mb-6 leading-7">
+          <p>
+            Obsession can be tricky, it can be misleading. Wait, hear me out. When a person is obsessed they don't care about anything else except their obsession.
+            Day and night are occupied by their thoughts. Different people have different obsessions — drugs, music (me), books (me), games, clothes...
+            It can make you forget most things and focus only on it. I can’t say whether it’s bad or good, but I’ll say everyone has something they obsess over.
+          </p>
+        </section>
+      );
+    }
+
+    function Comments() {
+      const [comments, setComments] = React.useState([]);
+      const [name, setName] = React.useState("");
+      const [email, setEmail] = React.useState("");
+      const [text, setText] = React.useState("");
+
+      function handleSubmit(e) {
+        e.preventDefault();
+        if (!name || !text ||!email) {
+          alert("all must be filled!");
+          return;
+        }
+        if (!email.includes("@")) {
+          alert("Please enter a valid email address!");
+          return;
+        }
+        setComments([...comments, { name, text }]);
+        setName("");
+        setEmail("");
+        setText("");
+      }
+
+      return (
+        <section className="bg-[#241a17] p-6 rounded-lg mb-6">
+          <h2 className="text-white text-xl mb-4">Enter your comments</h2>
+          <form onSubmit={handleSubmit}>
+            <input
+              type="text"
+              placeholder="Your Name"
+              className="w-full p-2 mb-2 bg-[#121212] text-white rounded"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+            />
+             <input
+              type="text"
+              placeholder="Your Email"
+              className="w-full p-2 mb-2 bg-[#121212] text-white rounded"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+            <textarea
+              placeholder="Write your comment here..."
+              className="w-full p-2 mb-2 bg-[#121212] text-white rounded"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              required
+            />
+            <button className="bg-black text-teal-400 px-4 py-2 rounded hover:bg-[#000]">
+              Submit
+            </button>
+          </form>
+          <div className="mt-4 bg-[#2b1b16] p-4 rounded-lg">
+            {comments.map((c, idx) => (
+              <div key={idx} className="bg-[#404040] text-white p-2 rounded mb-2">
+                <strong>{c.name}</strong>: {c.text}
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+function FetchedPosts() {
+  const [posts, setPosts] = React.useState([]);
+ React.useEffect(() => {
+    fetch('https://jsonplaceholder.typicode.com/posts?_limit=3')
+      .then(res => res.json())
+      .then(data => setPosts(data))
+      .catch(err => console.error("Failed to fetch posts:", err));
+  }, []);
+return (
+    <section className="mt-10 bg-black p-6 rounded-lg">
+      <h2 className="text-2xl text-white mb-4">Other Posts</h2>
+      {posts.map(post => (
+        <div key={post.id} className="bg-gray-600 text-pink-100 p-4 mb-4 rounded">
+          <h3 className="text-xl text-[#ffd9b3] mb-1">{post.title}</h3>
+          <p className="text-teal-300">{post.body}</p>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+    function AboutMe() {
+      return (
+        <section className="bg-[#404040] text-white p-6 rounded-lg text-center">
+          <h2 className="text-xl text-[#ffd9b3] mb-4">About the Creator</h2>
+          <img src="me.jpg" alt="Hamere Mesfin" className="w-[220px] h-[320px] mx-auto border-[10px] border-black mb-4 object-contain" />
+          <p>
+            Heyyyyy, I'm <strong>Hamere Mesfin</strong>, creator of this blog. Since the blog is about obsession, my obsessions are books and music — that's why
+            the above picture is there. It shows how I behave when I have a book. I ignore reality. Hope you enjoyed it.
+          </p>
+        </section>
+      );
+    }
+
+    function App() {
+      return (
+        <div>
+          <Header />
+          <BlogImage />
+          <AuthorSection />
+          <Content />
+          <Comments />
+          < FetchedPosts />
+          <AboutMe />
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
